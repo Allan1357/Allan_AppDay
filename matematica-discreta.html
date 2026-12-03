@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matemática Discreta — guia interativo</title>
+  <meta name="description"
+    content="Um guia interativo de matemática discreta com lógica, conjuntos, contagem, probabilidade, recorrências, grafos e exercícios.">
+  <meta property="og:title" content="Matemática Discreta — guia interativo">
+  <meta property="og:description"
+    content="Explore conceitos de matemática discreta com explicações, simuladores e exercícios interativos.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="images/matematica-favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/matematica.css">
+  <link rel="stylesheet" href="css/math-redesign.css">
+</head>
+<body class="math-page" data-bs-spy="scroll" data-bs-target="#navLinks" data-bs-root-margin="-15% 0px -70% 0px"
+  data-bs-smooth-scroll="true" tabindex="0">
+  <a class="visually-hidden-focusable position-absolute p-2 bg-white" href="#conteudo">Pular para o conteúdo</a>
+  <nav class="navbar navbar-expand-lg sticky-top tm-nav" aria-label="Principal">
+    <div class="container">
+      <a class="navbar-brand" href="#topo" aria-label="Matemática Discreta, início">
+        <span class="math-mark" aria-hidden="true">∑</span><span>Matemática Discreta</span>
+      </a>
+      <div class="d-flex align-items-center gap-2 order-lg-last">
+        <a class="btn btn-primary btn-sm math-return-link" href="index.html" aria-label="Ir para o site TradeMind">
+          <i class="bi bi-house-door-fill" aria-hidden="true"></i><span class="d-none d-sm-inline">TradeMind</span>
+        </a>
+        <button class="btn btn-outline-secondary btn-sm" type="button" id="themeBtn"
+          aria-label="Alternar tema claro e escuro" aria-pressed="false"><i class="bi bi-moon-stars"
+            aria-hidden="true"></i></button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral"
+          aria-controls="menuLateral" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="menuLateral" aria-labelledby="menuLateralLabel">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="menuLateralLabel">Navegação</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+        </div>
+        <div class="offcanvas-body align-items-lg-center">
+          <ul class="navbar-nav ms-lg-auto me-lg-3" id="navLinks">
+            <li class="nav-item"><a class="nav-link" href="#topicos"><i class="bi bi-grid-3x3-gap"
+                  aria-hidden="true"></i>Tópicos</a></li>
+            <li class="nav-item"><a class="nav-link" href="#video-aula"><i class="bi bi-play-circle"
+                  aria-hidden="true"></i>Vídeo</a></li>
+            <li class="nav-item"><a class="nav-link" href="#simulador"><i class="bi bi-calculator"
+                  aria-hidden="true"></i>Simulador</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" id="ferramentasDropdown" data-bs-toggle="dropdown"
+                aria-expanded="false"><i class="bi bi-diagram-3" aria-hidden="true"></i>Ferramentas</button>
+              <ul class="dropdown-menu" aria-labelledby="ferramentasDropdown">
+                <li><a class="dropdown-item" href="#logica">Lógica</a></li>
+                <li><a class="dropdown-item" href="#conjuntos">Conjuntos</a></li>
+                <li><a class="dropdown-item" href="#grafos">Grafos</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#exercicios"><i class="bi bi-pencil-square"
+                  aria-hidden="true"></i>Exercícios</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <main id="conteudo">
+    <header class="tm-hero" id="topo">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-7">
+            <div class="math-hero-copy">
+              <nav aria-label="Trilha de navegação">
+                <ol class="breadcrumb tm-mono small mb-3">
+                  <li class="breadcrumb-item"><a href="#topicos">Estudos</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">Matemática discreta</li>
+                </ol>
+              </nav>
+              <span class="math-kicker">UM GUIA INTERATIVO</span>
+              <h1 class="mt-3 tm-h1">A matemática das estruturas, relações e possibilidades.</h1>
+              <p class="small tm-mono mt-3">6 tópicos · teoria e prática</p>
+              <p class="tm-lead fs-5">Ideias discretas. Possibilidades infinitas. Explore as estruturas que descrevem
+                objetos contáveis e relações finitas: sequências, conjuntos, lógica, contagem, probabilidade,
+                recorrências e grafos. Cada tópico combina uma explicação breve com exemplos e ferramentas interativas.
+              </p>
+              <div class="d-flex flex-wrap gap-2 mt-4">
+                <a class="btn btn-primary btn-lg" href="#topicos"><i class="bi bi-arrow-down-short"
+                    aria-hidden="true"></i> Explorar tópicos</a>
+                <a class="btn btn-outline-primary btn-lg" href="#exercicios"><i class="bi bi-pencil-square"
+                    aria-hidden="true"></i> Fazer exercícios</a>
+              </div>
+              <div class="tm-hero-topics mt-4" aria-label="Conteúdo da página">
+                <span>Lógica</span>
+                <span>Conjuntos</span>
+                <span>Contagem</span>
+                <span>Probabilidade</span>
+                <span>Recorrência</span>
+                <span>Grafos</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <figure class="math-hero-art">
+              <img src="images/matematica-estruturas.webp" width="560" height="420"
+                alt="Livro de matemática aberto sobre uma mesa, acompanhado de lápis e anotações discretas.">
+              <figcaption>Um caderno de estudo para conceitos e estruturas discretas</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section class="tm-section" id="video-aula" aria-labelledby="video-aula-titulo">
+      <div class="container">
+        <span class="tm-eyebrow">Vídeo de apoio</span>
+        <h2 class="tm-title" id="video-aula-titulo">Assista sem sair da página</h2>
+        <div class="card overflow-hidden mt-4">
+          <div class="ratio ratio-16x9">
+            <iframe src="https://www.youtube.com/embed/g3NYTPJIKH4?rel=0"
+              title="Vídeo de apoio de Matemática Discreta no YouTube" loading="eager"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+        <p class="small text-secondary mt-3 mb-0">Se o player não carregar, <a
+            href="https://www.youtube.com/watch?v=g3NYTPJIKH4" target="_blank" rel="noopener noreferrer">assista ao
+            vídeo no YouTube</a>.</p>
+      </div>
+    </section>
+    <section class="tm-section" id="topicos">
+      <div class="container">
+        <span class="tm-eyebrow">Tópicos</span>
+        <h2 class="tm-title">Seis ideias para descrever estruturas discretas</h2>
+        <p class="tm-lead">Escolha um tópico para conhecer o conceito e explorar um exemplo.</p>
+
+        <div class="row g-4 mt-2">
+          <div class="col-lg-3">
+            <div class="nav nav-pills flex-lg-column tm-topic-nav" id="topicTabs" role="tablist"
+              aria-orientation="vertical">
+              <button class="nav-link active" id="t-logica" data-bs-toggle="pill" data-bs-target="#p-logica"
+                type="button" role="tab" aria-controls="p-logica" aria-selected="true"><span class="tm-mono">∧ ∨
+                  ¬</span> Lógica</button>
+              <button class="nav-link" id="t-conj" data-bs-toggle="pill" data-bs-target="#p-conj" type="button"
+                role="tab" aria-controls="p-conj" aria-selected="false"><span class="tm-mono">∈ ∪ ∩</span>
+                Conjuntos</button>
+              <button class="nav-link" id="t-cont" data-bs-toggle="pill" data-bs-target="#p-cont" type="button"
+                role="tab" aria-controls="p-cont" aria-selected="false"><span class="tm-mono">C(n,k)</span>
+                Contagem</button>
+              <button class="nav-link" id="t-prob" data-bs-toggle="pill" data-bs-target="#p-prob" type="button"
+                role="tab" aria-controls="p-prob" aria-selected="false"><span class="tm-mono">P(X=k)</span>
+                Probabilidade</button>
+              <button class="nav-link" id="t-rec" data-bs-toggle="pill" data-bs-target="#p-rec" type="button" role="tab"
+                aria-controls="p-rec" aria-selected="false"><span class="tm-mono">a(n)</span> Recorrência</button>
+              <button class="nav-link" id="t-graf" data-bs-toggle="pill" data-bs-target="#p-graf" type="button"
+                role="tab" aria-controls="p-graf" aria-selected="false"><span class="tm-mono">G=(V,A)</span>
+                Grafos</button>
+            </div>
+          </div>
+          <div class="col-lg-9">
+            <div class="card tm-card">
+              <div class="card-body p-4 p-lg-5">
+                <div class="tab-content" id="topicPanes">
+                  <div class="tab-pane fade show active" id="p-logica" role="tabpanel" aria-labelledby="t-logica"
+                    tabindex="0">
+                    <h3>Lógica</h3>
+                    <p class="text-secondary">Uma proposição é uma afirmação que pode ser verdadeira ou falsa. A
+                      expressão “A e (B ou C)” só é verdadeira quando A e pelo menos uma entre B e C são verdadeiras.
+                      Uma tabela-verdade enumera todas as combinações possíveis.</p>
+                    <div class="tm-eq">A ∧ (B ∨ C)</div>
+                    <p class="small text-secondary mt-3 mb-0">Com 3 proposições existem 2³ = 8 combinações. <a
+                        href="#logica">Veja as combinações possíveis</a>.</p>
+                  </div>
+                  <div class="tab-pane fade" id="p-conj" role="tabpanel" aria-labelledby="t-conj" tabindex="0">
+                    <h3>Conjuntos</h3>
+                    <p class="text-secondary">Elementos que satisfazem propriedades formam conjuntos. A interseção reúne
+                      os elementos que pertencem a todos os conjuntos considerados; a união reúne os que pertencem a
+                      pelo menos um deles.</p>
+                    <div class="tm-eq">|A ∪ B| = |A| + |B| − |A ∩ B|</div>
+                    <p class="small text-secondary mt-3 mb-0">A interseção aparece nas duas contagens iniciais, então é
+                      subtraída uma vez. <a href="#conjuntos">Explore as propriedades dos elementos</a>.</p>
+                  </div>
+                  <div class="tab-pane fade" id="p-cont" role="tabpanel" aria-labelledby="t-cont" tabindex="0">
+                    <h3>Contagem</h3>
+                    <p class="text-secondary">De quantas formas 10 ensaios podem terminar com exatamente 4 sucessos? A
+                      combinatória responde sem listar uma por uma todas as sequências.</p>
+                    <div class="tm-eq">C(10, 4) = 10! ÷ (4! · 6!) = 210</div>
+                    <p class="small text-secondary mt-3 mb-0">São 210 sequências com 4 sucessos, de um total de 2¹⁰ =
+                      1.024 possíveis.</p>
+                  </div>
+                  <div class="tab-pane fade" id="p-prob" role="tabpanel" aria-labelledby="t-prob" tabindex="0">
+                    <h3>Probabilidade discreta</h3>
+                    <p class="text-secondary">Em ensaios independentes com duas saídas possíveis, a distribuição
+                      binomial descreve a quantidade de sucessos em uma sequência e a probabilidade de cada resultado.
+                    </p>
+                    <div class="tm-eq">P(X = k) = C(n, k) · p<sup>k</sup> · (1 − p)<sup>n − k</sup></div>
+                    <p class="small text-secondary mt-3 mb-0">Com probabilidade de sucesso de 40%, a chance de
+                      exatamente 4 sucessos em 10 ensaios é de cerca de 25,1%. <a href="#simulador">Explore no
+                        simulador</a>.</p>
+                  </div>
+                  <div class="tab-pane fade" id="p-rec" role="tabpanel" aria-labelledby="t-rec" tabindex="0">
+                    <h3>Sequências e recorrência</h3>
+                    <p class="text-secondary">Uma recorrência define cada termo a partir do anterior. Se uma quantidade
+                      diminui 1% em cada etapa, após dez etapas restam cerca de 90,4% do valor inicial: a redução
+                      sucessiva incide sobre a quantidade já atualizada.</p>
+                    <div class="tm-eq">c(k) = c(k − 1) · (1 − r) &nbsp;⇒&nbsp; c(k) = c(0) · (1 − r)<sup>k</sup></div>
+                    <p class="small text-secondary mt-3 mb-0">A relação inversa calcula o aumento necessário para
+                      retornar ao valor inicial. <a href="#simulador">Veja as etapas sucessivas</a>.</p>
+                  </div>
+                  <div class="tab-pane fade" id="p-graf" role="tabpanel" aria-labelledby="t-graf" tabindex="0">
+                    <h3>Grafos</h3>
+                    <p class="text-secondary">Um grafo representa elementos como vértices e as relações entre eles como
+                      arestas. Em um grafo ponderado, cada ligação também pode receber um peso, por exemplo, uma medida
+                      de similaridade entre 0 e 1.</p>
+                    <div class="tm-eq">grau(v) = número de arestas ligadas a v</div>
+                    <p class="small text-secondary mt-3 mb-0">A soma dos graus é sempre o dobro do número de arestas. <a
+                        href="#grafos">Leia um exemplo em pares</a>.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="alert alert-info d-flex gap-2 align-items-start mt-4 mb-0 small" role="note">
+          <i class="bi bi-info-circle-fill mt-1" aria-hidden="true"></i>
+          <div>O simulador de ensaios supõe eventos independentes e uma mesma probabilidade de sucesso em cada ensaio.
+            Cada sucesso soma o valor indicado em unidades (u) e cada insucesso subtrai 1 u. A redução percentual por
+            etapa é um modelo de recorrência separado: não altera a probabilidade dos ensaios.</div>
+        </div>
+      </div>
+    </section>
+    <section class="tm-section" id="simulador">
+      <div class="container">
+        <span class="tm-eyebrow">Simulador</span>
+        <h2 class="tm-title">Probabilidade, resultados e recorrências</h2>
+        <p class="tm-lead">Ajuste a probabilidade de sucesso e o valor do resultado para explorar a distribuição
+          binomial e a expectativa. Um exemplo independente também ilustra o efeito de uma redução repetida.</p>
+        <div class="row g-4 mt-2">
+          <div class="col-lg-5">
+            <div class="card h-100">
+              <div class="card-body p-4">
+                <div class="mb-3">
+                  <label class="form-label" for="win">Probabilidade de sucesso</label>
+                  <div class="input-group"><input id="win" class="form-control tm-mono" type="number"
+                      inputmode="numeric" min="0" max="100" step="1" value="40" required><span
+                      class="input-group-text">%</span>
+                    <div class="invalid-feedback">Informe um percentual entre 0 e 100.</div>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="target">Valor de cada sucesso</label>
+                  <div class="input-group"><input id="target" class="form-control tm-mono" type="number"
+                      inputmode="decimal" step="0.1" min="0.1" value="2"><span class="input-group-text">u</span>
+                    <div class="invalid-feedback">Use um valor maior que zero.</div>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="n">Número de ensaios</label>
+                  <input id="n" class="form-control tm-mono" type="number" inputmode="numeric" min="2" max="20" step="1"
+                    value="10" required>
+                  <div class="invalid-feedback">Informe um número inteiro entre 2 e 20.</div>
+                </div>
+                <div class="mb-4">
+                  <label class="form-label" for="risk">Redução por etapa</label>
+                  <div class="input-group"><input id="risk" class="form-control tm-mono" type="number"
+                      inputmode="decimal" min="0.25" max="5" step="0.25" value="1" required><span
+                      class="input-group-text">%</span>
+                    <div class="invalid-feedback">Informe um valor de 0,25% a 5%.</div>
+                  </div>
+                </div>
+                <dl class="tm-metric-grid mt-4 mb-0" aria-label="Resumo dos resultados" aria-live="polite">
+                  <div class="tm-metric-card">
+                    <dt>Expectativa por ensaio</dt>
+                    <dd id="expect">—</dd>
+                  </div>
+                  <div class="tm-metric-card">
+                    <dt>Probabilidade mínima para E = 0</dt>
+                    <dd id="breakeven">—</dd>
+                  </div>
+                  <div class="tm-metric-card">
+                    <dt>Chance de resultado positivo</dt>
+                    <dd id="positive">—</dd>
+                  </div>
+                  <div class="tm-metric-card">
+                    <dt>Sequências possíveis</dt>
+                    <dd id="seqs">—</dd>
+                  </div>
+                </dl>
+                <p class="small text-secondary mt-3 mb-0">No modelo, cada sucesso acrescenta o valor escolhido em u e
+                  cada insucesso subtrai 1 u. A redução percentual é aplicada separadamente aos valores apresentados em
+                  cada etapa abaixo.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="card h-100">
+              <div class="card-body p-4">
+                <h3 class="h5">Probabilidade de cada quantidade de sucessos</h3>
+                <p class="small text-secondary">Cartões separados mostram a chance de cada quantidade de sucessos e
+                  dizem se o resultado total é positivo ou não.</p>
+                <div id="dist" class="tm-dist" role="list" aria-label="Distribuição de sucessos"></div>
+                <p class="small text-secondary mt-3 mb-0">Os valores são recalculados a partir da probabilidade, do
+                  número de ensaios e do valor por sucesso escolhidos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card mt-4">
+          <div class="card-body p-4">
+            <h3 class="h5">Redução repetida em uma sequência</h3>
+            <p class="small text-secondary">A probabilidade de k insucessos consecutivos é (1 − p)<sup>k</sup>. Em outro
+              modelo, uma quantidade reduzida r por etapa fica multiplicada por (1 − r)<sup>k</sup>; essa recorrência
+              não modifica a probabilidade. Cada cartão destaca uma etapa da sequência.</p>
+            <div id="losses" class="tm-loss-grid mt-4" role="list" aria-label="Valores por etapa da recorrência"
+              aria-live="polite"></div>
+            <p class="small text-secondary mt-3 mb-0">O aumento para recuperar o valor inicial é 1 ÷ (1 − redução) − 1.
+              Uma redução percentual constante se aplica à quantidade restante a cada etapa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tm-section tm-band" id="logica">
+      <div class="container">
+        <div class="row gx-lg-5 gy-5 align-items-center">
+          <div class="col-lg-6">
+            <span class="tm-eyebrow">Lógica</span>
+            <h2 class="tm-title">Avalie uma expressão proposicional</h2>
+            <p class="tm-lead">Com três proposições existem oito combinações possíveis. Os cartões mostram em quais
+              delas a expressão é verdadeira.</p>
+            <div class="tm-eq mt-3">A ∧ (B ∨ C)</div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card tm-card">
+              <div class="card-body p-4">
+                <div class="list-group list-group-flush mb-3">
+                  <label class="list-group-item d-flex align-items-center gap-3" for="ca">
+                    <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox"
+                        role="switch" id="ca"></div><span><strong class="tm-mono text-primary">A</strong> Condição A
+                      satisfeita</span>
+                  </label>
+                  <label class="list-group-item d-flex align-items-center gap-3" for="cb">
+                    <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox"
+                        role="switch" id="cb"></div><span><strong class="tm-mono text-primary">B</strong> Condição B
+                      satisfeita</span>
+                  </label>
+                  <label class="list-group-item d-flex align-items-center gap-3" for="cc">
+                    <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox"
+                        role="switch" id="cc"></div><span><strong class="tm-mono text-primary">C</strong> Condição C
+                      satisfeita</span>
+                  </label>
+                </div>
+                <div class="d-flex align-items-center justify-content-between gap-3">
+                  <span class="text-secondary small">Resultado para os valores escolhidos</span>
+                  <span class="badge fs-6 text-bg-danger" id="verdict" aria-live="polite">FALSO</span>
+                </div>
+                <div id="truth" class="tm-truth-grid mt-4" role="list" aria-label="Oito combinações possíveis"
+                  aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tm-section" id="conjuntos">
+      <div class="container">
+        <span class="tm-eyebrow">Conjuntos</span>
+        <h2 class="tm-title">Explore propriedades e pertinência</h2>
+        <p class="tm-lead">Doze elementos abstratos têm três propriedades. Marque os conjuntos A, B e C e escolha entre
+          interseção (todas as propriedades selecionadas) e união (ao menos uma).</p>
+        <div class="row g-4 mt-2">
+          <div class="col-lg-5">
+            <div class="card tm-card">
+              <div class="card-body p-4">
+                <p class="fw-semibold mb-2">Conjuntos</p>
+                <div class="d-flex flex-wrap gap-2" role="group" aria-label="Conjuntos">
+                  <input type="checkbox" class="btn-check" id="fA" autocomplete="off" value="A"><label
+                    class="btn btn-outline-primary" for="fA">A · Propriedade A</label>
+                  <input type="checkbox" class="btn-check" id="fB" autocomplete="off" value="B"><label
+                    class="btn btn-outline-primary" for="fB">B · Propriedade B</label>
+                  <input type="checkbox" class="btn-check" id="fC" autocomplete="off" value="C"><label
+                    class="btn btn-outline-primary" for="fC">C · Propriedade C</label>
+                </div>
+                <p class="fw-semibold mt-4 mb-2">Como combinar</p>
+                <div class="btn-group" role="group" aria-label="Como combinar os conjuntos">
+                  <input type="radio" class="btn-check" name="mode" id="mAnd" autocomplete="off" value="and"
+                    checked><label class="btn btn-outline-dark" for="mAnd">E (interseção ∩)</label>
+                  <input type="radio" class="btn-check" name="mode" id="mOr" autocomplete="off" value="or"><label
+                    class="btn btn-outline-dark" for="mOr">OU (união ∪)</label>
+                </div>
+                <hr class="my-4">
+                <div aria-live="polite">
+                  <div class="tm-eq" id="setFormula">Marque um conjunto</div>
+                  <div class="display-4 tm-qty mt-2" id="setCount">12<small>de 12 elementos</small></div>
+                  <p class="tm-result-share mt-3 mb-0"><strong id="setShare">100%</strong> dos elementos pertencem ao
+                    resultado.</p>
+                </div>
+                <p class="small text-secondary mt-3 mb-0" id="setNote">Sem conjuntos selecionados, todos os elementos
+                  pertencem ao resultado.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="card tm-card">
+              <div class="card-body p-4">
+                <div id="setItems" class="tm-set-grid" role="list" aria-label="Elementos e propriedades dos conjuntos"
+                  aria-live="polite"></div>
+                <p class="small text-secondary mt-3 mb-0">Doze elementos hipotéticos, descritos apenas por suas
+                  propriedades.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tm-section tm-band" id="grafos">
+      <div class="container">
+        <div class="row gx-lg-5 gy-4 align-items-start">
+          <div class="col-lg-5">
+            <span class="tm-eyebrow">Grafos</span>
+            <h2 class="tm-title">Vértices e relações, descritos em palavras</h2>
+            <p class="tm-lead">Um grafo é definido por um conjunto de vértices e outro de arestas. Cada aresta registra
+              uma relação entre dois elementos; não é necessário desenhá-la para raciocinar sobre a estrutura.</p>
+            <p>Essa linguagem pode descrever conexões entre cidades, pessoas ou páginas. A pergunta matemática é quais
+              pares pertencem à relação e quantas ligações incidem em cada vértice.</p>
+          </div>
+          <div class="col-lg-7">
+            <article class="card tm-card p-4 p-md-5 h-100">
+              <span class="tm-eyebrow">Exemplo textual · grafo não direcionado</span>
+              <div class="tm-eq mt-3">V = {A, B, C, D}<br>E = {{A, B}, {A, C}, {C, D}}</div>
+              <p class="small text-secondary mt-3 mb-0">A relação contém três pares: A se relaciona com B e C; C também
+                se relaciona com D. O grau de A é 2, pois duas arestas incidem nesse vértice.</p>
+            </article>
+          </div>
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 g-3 mt-3">
+          <div class="col">
+            <article class="card tm-card h-100">
+              <div class="card-body">
+                <h3 class="h5">Vértice</h3>
+                <p class="mb-0 text-secondary">Um elemento da rede, como uma pessoa, uma cidade ou uma página.</p>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card tm-card h-100">
+              <div class="card-body">
+                <h3 class="h5">Aresta</h3>
+                <p class="mb-0 text-secondary">A ligação entre dois vértices. Ela pode representar uma estrada, amizade
+                  ou troca de informação.</p>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card tm-card h-100">
+              <div class="card-body">
+                <h3 class="h5">Grau</h3>
+                <p class="mb-0 text-secondary">A quantidade de arestas que incidem em um vértice. No exemplo, o vértice
+                  A tem grau 2.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tm-section" id="exercicios">
+      <div class="container">
+        <div class="row gx-lg-5 gy-5">
+          <div class="col-lg-4">
+            <span class="tm-eyebrow">Exercícios</span>
+            <h2 class="tm-title">Teste o que você aprendeu</h2>
+            <p class="tm-lead">Tente resolver antes de abrir a resposta. Os resultados seguem as fórmulas apresentadas
+              nesta página.</p>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <button type="button" class="btn btn-outline-primary btn-sm" id="openAll"><i
+                  class="bi bi-chevron-double-down" aria-hidden="true"></i> Abrir todas</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm" id="closeAll"><i
+                  class="bi bi-chevron-double-up" aria-hidden="true"></i> Fechar todas</button>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <div class="accordion" id="accEx">
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#e1" aria-expanded="true" aria-controls="e1"><span
+                      class="badge text-bg-primary me-3">Contagem</span> 10 ensaios, exatamente 4 sucessos</button></h3>
+                <div id="e1" class="accordion-collapse collapse show">
+                  <div class="accordion-body">
+                    <p>Se cada ensaio tem probabilidade de sucesso de 40%, qual é a chance de obter exatamente 4
+                      sucessos em 10 ensaios? De quantas sequências diferentes isso pode acontecer?</p>
+                    <div class="alert alert-success small mb-0"><strong>Resposta:</strong> C(10, 4) = 210 sequências. P
+                      = 210 · 0,4<sup>4</sup> · 0,6<sup>6</sup> ≈ <strong>25,1%</strong>.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#e2" aria-expanded="false" aria-controls="e2"><span
+                      class="badge text-bg-primary me-3">Probabilidade</span> Valor esperado</button></h3>
+                <div id="e2" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p>Em cada ensaio, um sucesso acrescenta 1,5 u e um insucesso subtrai 1 u. Se a probabilidade de
+                      sucesso é 45%, qual é a expectativa? Qual é a probabilidade mínima de sucesso para a expectativa
+                      ser zero?</p>
+                    <div class="alert alert-success small mb-0"><strong>Resposta:</strong> E = 0,45 · 1,5 − 0,55 · 1 =
+                      <strong>+0,125 u</strong>. Para E = 0: 1 ÷ (1 + 1,5) = <strong>40%</strong>.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#e3" aria-expanded="false" aria-controls="e3"><span
+                      class="badge text-bg-primary me-3">Recorrência</span> Cinco etapas sucessivas</button></h3>
+                <div id="e3" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p>Uma quantidade inicial de 100 unidades é reduzida em 2% a cada etapa. Qual é a redução acumulada
+                      após 5 etapas e qual aumento percentual é necessário para retornar ao valor inicial?</p>
+                    <div class="alert alert-success small mb-0"><strong>Resposta:</strong> valor restante = 100 ·
+                      0,98<sup>5</sup> ≈ 90,4 unidades; redução = 1 − 0,98<sup>5</sup> ≈ <strong>9,6%</strong>. Aumento
+                      necessário = 1 ÷ 0,904 − 1 ≈ <strong>10,6%</strong>.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#e4" aria-expanded="false" aria-controls="e4"><span
+                      class="badge text-bg-primary me-3">Lógica</span> Valor de uma expressão</button></h3>
+                <div id="e4" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p>Na expressão “A ∧ (B ∨ C)”, em quantas das 8 combinações o resultado é verdadeiro?</p>
+                    <div class="alert alert-success small mb-0"><strong>Resposta:</strong> A precisa ser verdadeira (4
+                      combinações) e, entre B e C, ao menos uma deve ser verdadeira (3 de 4). Total: <strong>3 de
+                        8</strong>.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#e5" aria-expanded="false" aria-controls="e5"><span
+                      class="badge text-bg-primary me-3">Conjuntos</span> Inclusão e exclusão</button></h3>
+                <div id="e5" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p>De 20 estudantes, 12 pertencem ao conjunto A, 9 pertencem ao conjunto B e 5 pertencem aos dois.
+                      Quantos pertencem a pelo menos um conjunto? Quantos não pertencem a nenhum?</p>
+                    <div class="alert alert-success small mb-0"><strong>Resposta:</strong> |A ∪ B| = 12 + 9 − 5 =
+                      <strong>16</strong>. Nenhum dos dois: 20 − 16 = <strong>4</strong>.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#e6" aria-expanded="false" aria-controls="e6"><span
+                      class="badge text-bg-primary me-3">Grafos</span> Grau e arestas</button></h3>
+                <div id="e6" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <p>Um grafo tem cinco vértices e as arestas A–B, A–C, B–C e C–D. Qual é o grau do vértice C? Qual é
+                      a soma dos graus de todos os vértices?</p>
+                    <div class="alert alert-success small mb-0"><strong>Resposta:</strong> C se liga a A, B e D, então
+                      seu grau é <strong>3</strong>. A soma dos graus é 2 + 2 + 3 + 1 + 0 = <strong>8</strong>, o dobro
+                      das 4 arestas.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tm-section tm-cta">
+      <div class="container">
+        <span class="tm-eyebrow">Para continuar</span>
+        <h2>As ideias ficam mais claras quando você as explora.</h2>
+        <p class="fs-5 mt-3 mb-0" style="max-width: 36rem">Volte aos exercícios para revisar os conceitos ou percorra os
+          tópicos e experimente cada ferramenta interativa.</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-primary btn-lg" href="#exercicios"><i class="bi bi-pencil-square" aria-hidden="true"></i>
+            Voltar aos exercícios</a>
+          <a class="btn btn-outline-primary btn-lg" href="#topicos"><i class="bi bi-arrow-up" aria-hidden="true"></i>
+            Rever os tópicos</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="tm-footer py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <a class="navbar-brand mb-3" href="#topo" aria-label="Matemática Discreta, início"><span class="math-mark"
+              aria-hidden="true">∑</span><span>Matemática Discreta</span></a>
+          <p class="mb-0">Este guia apresenta modelos hipotéticos e exemplos didáticos. Os resultados ilustram relações
+            matemáticas sob as hipóteses indicadas; não são previsões.</p>
+        </div>
+        <div class="col-lg-4 d-flex flex-column align-items-lg-end justify-content-between gap-3">
+          <ul class="list-unstyled mb-0 text-lg-end">
+            <li><a href="#topicos">Tópicos</a></li>
+            <li><a href="#simulador">Simulador</a></li>
+            <li><a href="#exercicios">Exercícios</a></li>
+          </ul>
+          <a class="btn btn-outline-secondary btn-sm" href="#topo"><i class="bi bi-arrow-up" aria-hidden="true"></i>
+            Voltar ao topo</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/math-site.js"></script>
+  <script src="js/discreta.js"></script>
+  <script src="js/matematica.js"></script>
+  <script src="js/scroll-reveal.js"></script>
+</body>
+</html>

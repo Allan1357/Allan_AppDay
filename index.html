@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TradeMind — Educação, estratégia e gestão de risco</title>
+  <meta name="description"
+    content="TradeMind: veja o perfil de traders conhecidos, peça dicas e copie técnicas para o seu plano de trade.">
+  <meta property="og:title" content="TradeMind">
+  <meta property="og:description"
+    content="Veja o perfil de traders conhecidos, peça dicas e copie técnicas para o seu plano de trade.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/redesign.css">
+</head>
+<body class="tm-home" data-bs-spy="scroll" data-bs-target="#navLinks" data-bs-root-margin="-15% 0px -70% 0px"
+  data-bs-smooth-scroll="true" tabindex="0">
+  <a class="visually-hidden-focusable position-absolute p-2 bg-white" href="#conteudo">Pular para o conteúdo</a>
+  <nav class="navbar navbar-expand-lg sticky-top tm-nav" aria-label="Principal">
+    <div class="container">
+      <a class="navbar-brand" href="#topo" aria-label="TradeMind, início">
+        <img src="images/logo.svg" width="29" height="29" alt=""><span>Trade<b>Mind</b></span>
+      </a>
+      <div class="d-flex align-items-center gap-2 order-lg-last">
+        <button class="btn btn-outline-dark btn-sm tm-plan-btn" type="button" data-bs-toggle="offcanvas"
+          data-bs-target="#planoLateral" aria-controls="planoLateral" aria-label="Abrir meu plano">
+          <i class="bi bi-journal-check" aria-hidden="true"></i><span class="d-none d-sm-inline">Meu plano</span>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary"
+            id="planCount">0<span class="visually-hidden"> técnicas no plano</span></span>
+        </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral"
+          aria-controls="menuLateral" aria-label="Abrir menu"><span class="navbar-toggler-icon"></span></button>
+      </div>
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="menuLateral" aria-labelledby="menuLateralLabel">
+        <div class="offcanvas-header">
+          <h2 class="offcanvas-title h5" id="menuLateralLabel">Navegação</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar menu"></button>
+        </div>
+        <div class="offcanvas-body align-items-lg-center">
+          <ul class="navbar-nav ms-lg-auto me-lg-3" id="navLinks">
+            <li class="nav-item"><a class="nav-link" href="#recursos"><i class="bi bi-grid-1x2"
+                  aria-hidden="true"></i>Plataforma</a></li>
+            <li class="nav-item"><a class="nav-link" href="#tecnicas"><i class="bi bi-lightning-charge"
+                  aria-hidden="true"></i>Técnicas</a></li>
+            <li class="nav-item"><a class="nav-link" href="#risco"><i class="bi bi-shield-check"
+                  aria-hidden="true"></i>Planejamento</a></li>
+            <li class="nav-item"><a class="nav-link" href="#assistente"><i class="bi bi-chat-square-text"
+                  aria-hidden="true"></i>Assistente</a></li>
+            <li class="nav-item"><a class="nav-link" href="matematica-discreta.html"><i class="bi bi-book-half"
+                  aria-hidden="true"></i>Aprender</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i
+                  class="bi bi-compass" aria-hidden="true"></i>Explorar</button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="#como">Como funciona</a></li>
+                <li><a class="dropdown-item" href="#video-trademind">Vídeo de apresentação</a></li>
+                <li><a class="dropdown-item" href="#perfis">Perfis de exemplo</a></li>
+                <li><a class="dropdown-item" href="#duvidas">Perguntas frequentes</a></li>
+                <li><a class="dropdown-item" href="matematica-discreta.html">Matemática discreta</a></li>
+              </ul>
+            </li>
+          </ul>
+          <div class="d-flex flex-wrap gap-2 mt-3 mt-lg-0 me-lg-3">
+            <button class="btn btn-primary btn-sm" type="button" data-bs-toggle="modal"
+              data-bs-target="#modalBaixar">Baixar app <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+            <button class="btn btn-outline-secondary btn-sm tm-theme" type="button" id="themeBtn"
+              aria-label="Alternar tema claro e escuro" aria-pressed="false"><i class="bi bi-moon-stars"
+                aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <main id="conteudo">
+    <section class="tm-hero tm-hero-home" id="topo" aria-labelledby="heroTitle">
+      <div class="tm-hero-banner" aria-hidden="true"><img src="images/trademind-hero.webp" alt="" fetchpriority="high">
+      </div>
+      <div class="container">
+        <div class="tm-hero-copy">
+          <span class="tm-eyebrow">Estratégia começa com clareza</span>
+          <h1 id="heroTitle">Antes da próxima operação, um <span class="tm-portal-word">plano</span> melhor.</h1>
+          <p class="tm-lead">Entenda como traders pensam. Explore técnicas, conheça os riscos e organize as regras que
+            fazem sentido para o seu plano de trade.</p>
+          <div class="tm-hero-actions">
+            <button class="btn btn-primary btn-lg" type="button" data-bs-toggle="modal"
+              data-bs-target="#modalBaixar">Conhecer o TradeMind <i class="bi bi-arrow-up-right"
+                aria-hidden="true"></i></button>
+            <a class="btn btn-outline-light btn-lg" href="#recursos">Explorar a plataforma <i class="bi bi-arrow-down"
+                aria-hidden="true"></i></a>
+          </div>
+          <div class="tm-hero-meta"><span><i class="bi bi-apple" aria-hidden="true"></i>iPhone</span><span><i
+                class="bi bi-google-play" aria-hidden="true"></i>Android</span><span>Perfis · Técnicas · Gestão de
+              risco</span></div>
+          <div class="tm-hero-risk" role="note"><i class="bi bi-shield-exclamation"
+              aria-hidden="true"></i><span>Conteúdo educacional. Operar envolve risco de perda do capital. Nenhuma
+              técnica garante resultado.</span></div>
+        </div>
+      </div>
+      <span class="tm-hero-caption" aria-hidden="true">PLANEJAMENTO / ROTINA CONSCIENTE</span>
+    </section>
+    <div class="tm-value-strip" aria-label="Princípios do TradeMind">
+      <div class="container">
+        <span class="tm-value-label">Uma abordagem consciente</span>
+        <span class="tm-value-item"><i class="bi bi-book" aria-hidden="true"></i>Conhecimento antes da execução</span>
+        <span class="tm-value-item"><i class="bi bi-shield-check" aria-hidden="true"></i>Risco no centro da
+          decisão</span>
+        <span class="tm-value-item"><i class="bi bi-journal-check" aria-hidden="true"></i>Seu plano, suas regras</span>
+      </div>
+    </div>
+    <section class="tm-section tm-band" id="video-trademind" aria-labelledby="videoTitle">
+      <div class="container">
+        <div class="row gx-lg-5 gy-4 align-items-center">
+          <div class="col-lg-4">
+            <span class="tm-eyebrow">Apresentação em 15 segundos</span>
+            <h2 class="tm-title" id="videoTitle">Conheça o TradeMind.</h2>
+            <p class="tm-lead mb-0">Uma visão rápida da proposta: estudar estratégias, organizar seu plano e considerar
+              os riscos antes de operar.</p>
+          </div>
+          <div class="col-lg-8">
+            <figure class="card tm-card mb-0">
+              <div class="card-body p-2 p-lg-3">
+                <video class="w-100 d-block rounded-2" controls preload="metadata" playsinline width="1344" height="768"
+                  poster="images/trademind-video-poster.jpg"
+                  aria-label="Vídeo de apresentação do TradeMind com locução em português brasileiro">
+                  <source src="videos/trademind-video.mp4" type="video/mp4">
+                  <p>Seu navegador não exibe vídeo HTML5. <a href="videos/trademind-video.mp4">Abra o vídeo de
+                      apresentação do TradeMind.</a></p>
+                </video>
+              </div>
+              <figcaption class="visually-hidden">Vídeo original do TradeMind, com a locução revisada em português
+                brasileiro.</figcaption>
+            </figure>
+            <p class="small text-secondary mt-2 mb-0">Locução em português brasileiro. Conteúdo educativo; operar
+              envolve risco de perda.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tm-section tm-product" id="recursos">
+      <div class="container">
+        <div class="row gx-lg-5 gy-5 align-items-center">
+          <div class="col-lg-6">
+            <span class="tm-eyebrow">A plataforma</span>
+            <h2 class="tm-title">Conhecimento de mercado. Organizado para você.</h2>
+            <p class="tm-lead">Perfis, conversas e técnicas em um só lugar. Conheça a abordagem de cada trader e
+              transforme o aprendizado em um plano próprio.</p>
+            <div class="tm-feature-list">
+              <div class="tm-feature"><i class="bi bi-person-lines-fill tm-feature-icon" aria-hidden="true"></i>
+                <div>
+                  <h3>Conheça quem opera</h3>
+                  <p>Estilo, ativos, horário e <abbr tabindex="0" data-bs-toggle="tooltip"
+                      data-bs-title="Percentual do capital que se aceita perder em uma única operação.">risco por
+                      operação</abbr> de traders conhecidos, reunidos em um perfil.</p>
+                </div>
+              </div>
+              <div class="tm-feature"><i class="bi bi-chat-dots tm-feature-icon" aria-hidden="true"></i>
+                <div>
+                  <h3>Entenda o raciocínio</h3>
+                  <p>Pergunte sobre entradas, saídas e gestão de dias difíceis. Leve as respostas para a sua rotina.</p>
+                </div>
+              </div>
+              <div class="tm-feature"><i class="bi bi-clipboard-check tm-feature-icon" aria-hidden="true"></i>
+                <div>
+                  <h3>Construa o seu plano</h3>
+                  <p>Salve regras de entrada, <abbr tabindex="0" data-bs-toggle="tooltip"
+                      data-bs-title="Preço em que você sai da operação para limitar a perda.">stop</abbr> e alvo. Ajuste
+                    ao seu capital e mantenha a decisão de operar sob seu controle.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="tm-demo-frame">
+              <div class="tm-demo-heading"><span>TRADEMIND / PRODUTO</span><span>DEMONSTRAÇÃO INTERATIVA</span></div>
+              <div class="tm-phone" aria-label="Tela de exemplo do aplicativo">
+                <div class="tm-phone-top">TradeMind <span class="badge text-bg-secondary tm-mono">exemplo</span></div>
+                <div class="tm-screens tab-content" id="phoneTabs">
+                  <div class="tab-pane fade show active" id="tp-perfil" role="tabpanel" aria-labelledby="tb-perfil"
+                    tabindex="0">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="tm-avatar">TE</div>
+                      <div>
+                        <div class="tm-name">Trader Exemplo</div><small class="text-secondary">@trader.exemplo</small>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-1 mt-3"><span class="badge rounded-pill text-bg-dark">Day
+                        trade</span><span class="badge rounded-pill text-bg-dark">Mini índice</span><span
+                        class="badge rounded-pill text-bg-dark">Manhã</span></div>
+                    <div class="tm-profile-brief mt-3" role="note">
+                      <div class="tm-profile-brief-heading"><i class="bi bi-journal-text" aria-hidden="true"></i> Plano
+                        de operação</div>
+                      <p class="mb-0">Limite de risco definido, contexto registrado e objetivo estabelecido antes da
+                        entrada.</p>
+                    </div>
+                    <ul class="list-group list-group-flush mt-2">
+                      <li class="list-group-item d-flex justify-content-between px-0"><span class="text-secondary">Risco
+                          por operação</span><strong>1%</strong></li>
+                      <li class="list-group-item d-flex justify-content-between px-0"><span
+                          class="text-secondary">Operações por dia</span><strong>2 a 4</strong></li>
+                      <li class="list-group-item d-flex justify-content-between px-0"><span class="text-secondary">Risco
+                          / retorno</span><strong>1 : 2</strong></li>
+                    </ul>
+                    <div class="d-flex gap-2 mt-3">
+                      <button type="button" class="btn btn-primary btn-sm flex-fill" id="followBtn"
+                        aria-pressed="false">Seguir</button>
+                      <button type="button" class="btn btn-outline-dark btn-sm flex-fill" data-phone-go="tb-dicas">Pedir
+                        dica</button>
+                    </div>
+                  </div>
+
+                  <div class="tab-pane fade" id="tp-dicas" role="tabpanel" aria-labelledby="tb-dicas" tabindex="0">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="tm-avatar">TE</div>
+                      <div>
+                        <div class="tm-name">Trader Exemplo</div><small class="text-secondary">Conversa de
+                          exemplo</small>
+                      </div>
+                    </div>
+                    <div class="tm-bubble me"><small>Você</small>Como você decide onde colocar o stop?</div>
+                    <div class="tm-bubble them"><small>Trader</small>Eu defino o stop antes de entrar, logo abaixo do
+                      último fundo. Se o preço chegar lá, a ideia deixou de valer.</div>
+                    <div class="tm-bubble me"><small>Você</small>E o alvo?</div>
+                    <div class="tm-bubble them"><small>Trader</small>Duas vezes a distância do stop. Assim eu posso
+                      errar mais vezes do que acerto e ainda manter o plano.</div>
+                    <div class="tm-field">Escreva sua pergunta…</div>
+                  </div>
+
+                  <div class="tab-pane fade" id="tp-copiar" role="tabpanel" aria-labelledby="tb-copiar" tabindex="0">
+                    <span class="badge text-bg-success tm-mono">TÉCNICA · COMPRA</span>
+                    <h4 class="mt-2 mb-1">Rompimento de máxima</h4>
+                    <ul class="list-group list-group-flush mt-1">
+                      <li class="list-group-item d-flex justify-content-between px-0"><span
+                          class="text-secondary">Período</span><strong>5 minutos</strong></li>
+                      <li class="list-group-item d-flex justify-content-between px-0"><span
+                          class="text-secondary">Entrada</span><strong>Acima da máxima</strong></li>
+                      <li class="list-group-item d-flex justify-content-between px-0"><span
+                          class="text-secondary">Stop</span><strong>Abaixo do fundo</strong></li>
+                      <li class="list-group-item d-flex justify-content-between px-0"><span
+                          class="text-secondary">Alvo</span><strong>2× o risco</strong></li>
+                      <li class="list-group-item d-flex justify-content-between px-0"><span
+                          class="text-secondary">Risco</span><strong>1% do capital</strong></li>
+                    </ul>
+                    <button type="button" class="btn btn-primary w-100 mt-3 js-copy" data-tech="Rompimento de máxima"><i
+                        class="bi bi-clipboard-plus" aria-hidden="true"></i> Copiar para meu plano</button>
+                    <span class="tm-note">Exemplo educacional. Ajuste ao seu capital e ao risco que você aceita.</span>
+                  </div>
+                </div>
+                <ul class="nav nav-pills nav-fill tm-tabs" role="tablist">
+                  <li class="nav-item" role="presentation"><button class="nav-link active" id="tb-perfil"
+                      data-bs-toggle="pill" data-bs-target="#tp-perfil" type="button" role="tab"
+                      aria-controls="tp-perfil" aria-selected="true"><i class="bi bi-person-circle"
+                        aria-hidden="true"></i>Perfil</button></li>
+                  <li class="nav-item" role="presentation"><button class="nav-link" id="tb-dicas" data-bs-toggle="pill"
+                      data-bs-target="#tp-dicas" type="button" role="tab" aria-controls="tp-dicas"
+                      aria-selected="false"><i class="bi bi-chat-dots" aria-hidden="true"></i>Dicas</button></li>
+                  <li class="nav-item" role="presentation"><button class="nav-link" id="tb-copiar" data-bs-toggle="pill"
+                      data-bs-target="#tp-copiar" type="button" role="tab" aria-controls="tp-copiar"
+                      aria-selected="false"><i class="bi bi-clipboard-check" aria-hidden="true"></i>Copiar</button></li>
+                </ul>
+              </div>
+              <p class="tm-demo-footer">Explore as abas. Dados e conversa são exemplos educacionais.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tm-section tm-band" id="tecnicas">
+      <div class="container">
+        <div class="row align-items-end g-3">
+          <div class="col-lg-8">
+            <span class="tm-eyebrow">Técnicas de exemplo</span>
+            <h2 class="tm-title">Regras claras. Decisões mais conscientes.</h2>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a tabindex="0" role="button" class="btn btn-outline-primary" data-bs-toggle="popover"
+              data-bs-placement="left" data-bs-title="O que é 1R?"
+              data-bs-content="1R é o valor que você aceita perder em uma operação. Um alvo de 2R rende o dobro do que você arriscou.">O
+              que é 1R?</a>
+          </div>
+        </div>
+        <div id="carTec" class="carousel slide tm-carousel mt-4" data-bs-ride="false" aria-label="Técnicas de exemplo">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="card tm-card">
+                <div class="card-body p-4 p-lg-5">
+                  <div class="row g-4 align-items-center">
+                    <div class="col-lg-6">
+                      <span class="badge text-bg-success tm-mono">COMPRA</span> <span
+                        class="badge text-bg-secondary tm-mono">5 MIN</span>
+                      <h3 class="mt-3">Rompimento de máxima</h3>
+                      <p class="text-secondary">Entra comprado quando o preço supera a máxima anterior, com o stop logo
+                        abaixo do último fundo. Funciona melhor com tendência de alta definida.</p>
+                      <button type="button" class="btn btn-primary js-copy" data-tech="Rompimento de máxima"><i
+                          class="bi bi-clipboard-plus" aria-hidden="true"></i> Copiar para meu plano</button>
+                    </div>
+                    <div class="col-lg-6">
+                      <dl class="tm-param-cards mb-0" aria-label="Parâmetros da técnica">
+                        <div class="tm-param-card">
+                          <dt>Entrada</dt>
+                          <dd>Acima da máxima anterior</dd>
+                        </div>
+                        <div class="tm-param-card">
+                          <dt>Stop</dt>
+                          <dd>Abaixo do último fundo</dd>
+                        </div>
+                        <div class="tm-param-card">
+                          <dt>Alvo</dt>
+                          <dd>2R</dd>
+                        </div>
+                        <div class="tm-param-card">
+                          <dt>Risco</dt>
+                          <dd>1% do capital</dd>
+                        </div>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="card tm-card">
+                <div class="card-body p-4 p-lg-5">
+                  <div class="row g-4 align-items-center">
+                    <div class="col-lg-6">
+                      <span class="badge text-bg-success tm-mono">COMPRA</span> <span
+                        class="badge text-bg-secondary tm-mono">15 MIN</span>
+                      <h3 class="mt-3">Pullback na média</h3>
+                      <p class="text-secondary">Espera o preço recuar até uma média móvel dentro de uma tendência de
+                        alta e entra quando ele volta a subir. A entrada é mais cara em risco, mas o stop fica curto.
+                      </p>
+                      <button type="button" class="btn btn-primary js-copy" data-tech="Pullback na média"><i
+                          class="bi bi-clipboard-plus" aria-hidden="true"></i> Copiar para meu plano</button>
+                    </div>
+                    <div class="col-lg-6">
+                      <dl class="tm-param-cards mb-0" aria-label="Parâmetros da técnica">
+                        <div class="tm-param-card">
+                          <dt>Entrada</dt>
+                          <dd>Retomada após tocar a média</dd>
+                        </div>
+                        <div class="tm-param-card">
+                          <dt>Stop</dt>
+                          <dd>Abaixo da mínima do recuo</dd>
+                        </div>
+                        <div class="tm-param-card">
+                          <dt>Alvo</dt>
+                          <dd>2,5R</dd>
+                        </div>
+                        <div class="tm-param-card">
+                          <dt>Risco</dt>
+                          <dd>0,5% do capital</dd>
+                        </div>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="card tm-card">
+                <div class="card-body p-4 p-lg-5">
+                  <div class="row g-4 align-items-center">
+                    <div class="col-lg-6">
+                      <span class="badge text-bg-danger tm-mono">VENDA</span> <span
+                        class="badge text-bg-secondary tm-mono">DIÁRIO</span>
+                      <h3 class="mt-3">Rejeição na resistência</h3>
+                      <p class="text-secondary">Procura um preço que tocou uma resistência conhecida e foi rejeitado com
+                        candle de reversão. O stop fica acima da resistência.</p>
+                      <button type="button" class="btn btn-primary js-copy" data-tech="Rejeição na resistência"><i
+                          class="bi bi-clipboard-plus" aria-hidden="true"></i> Copiar para meu plano</button>
+                    </div>
+                    <div class="col-lg-6">
+                      <dl class="tm-param-cards mb-0" aria-label="Parâmetros da técnica">
+                        <div class="tm-param-card">
+                          <dt>Entrada</dt>
+                          <dd>Abaixo da mínima do candle de reversão</dd>
+                        </div>
+                        <div class="tm-param-card">
+                          <dt>Stop</dt>
+                          <dd>Acima da resistência</dd>
+                        </div>
+                        <div class="tm-param-card">
+                          <dt>Alvo</dt>
+                          <dd>3R</dd>
+                        </div>
+                        <div class="tm-param-card">
+                          <dt>Risco</dt>
+                          <dd>0,5% do capital</dd>
+                        </div>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex align-items-center justify-content-between mt-4">
+            <button class="btn btn-outline-dark" type="button" data-bs-target="#carTec" data-bs-slide="prev"
+              aria-label="Técnica anterior"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#carTec" data-bs-slide-to="0" class="active" aria-current="true"
+                aria-label="Técnica 1"></button>
+              <button type="button" data-bs-target="#carTec" data-bs-slide-to="1" aria-label="Técnica 2"></button>
+              <button type="button" data-bs-target="#carTec" data-bs-slide-to="2" aria-label="Técnica 3"></button>
+            </div>
+            <button class="btn btn-outline-dark" type="button" data-bs-target="#carTec" data-bs-slide="next"
+              aria-label="Próxima técnica"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          </div>
+        </div>
+        <p class="small text-secondary mt-4 mb-0">Técnicas de exemplo, só para mostrar como o app organiza as regras.
+          Nenhuma delas é recomendação nem garante resultado.</p>
+      </div>
+    </section>
+    <section class="tm-section" id="como">
+      <div class="container">
+        <div class="row gx-lg-5 gy-5">
+          <div class="col-lg-5">
+            <span class="tm-eyebrow">Como funciona</span>
+            <h2 class="tm-title">Do aprendizado à sua rotina de trade.</h2>
+            <p class="tm-lead">Quatro passos para conhecer uma abordagem, entender as regras e ajustar o plano ao seu
+              perfil de risco.</p>
+          </div>
+          <div class="col-lg-7">
+            <div class="accordion" id="accPassos">
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#p1" aria-expanded="true" aria-controls="p1"><span
+                      class="tm-mono text-primary me-3">1</span> Escolha um trader</button></h3>
+                <div id="p1" class="accordion-collapse collapse show" data-bs-parent="#accPassos">
+                  <div class="accordion-body text-secondary">Abra o perfil e veja se o estilo combina com o seu tempo e
+                    com o seu perfil de risco.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#p2" aria-expanded="false" aria-controls="p2"><span
+                      class="tm-mono text-primary me-3">2</span> Leia a técnica</button></h3>
+                <div id="p2" class="accordion-collapse collapse" data-bs-parent="#accPassos">
+                  <div class="accordion-body text-secondary">Cada técnica resume o contexto, as condições de entrada e
+                    saída, o alvo e o limite de risco.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#p3" aria-expanded="false" aria-controls="p3"><span
+                      class="tm-mono text-primary me-3">3</span> Ajuste ao seu risco</button></h3>
+                <div id="p3" class="accordion-collapse collapse" data-bs-parent="#accPassos">
+                  <div class="accordion-body text-secondary">Revise o limite de perda, o ponto de saída e a exposição
+                    total antes de decidir se a operação faz sentido para você.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#p4" aria-expanded="false" aria-controls="p4"><span
+                      class="tm-mono text-primary me-3">4</span> Copie para o seu plano</button></h3>
+                <div id="p4" class="accordion-collapse collapse" data-bs-parent="#accPassos">
+                  <div class="accordion-body text-secondary">Salve a técnica no seu plano e use como checklist em cada
+                    operação. O botão <strong>Meu plano</strong> no topo mostra tudo que você copiou.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tm-section tm-risk tm-risk-guide" id="risco" aria-labelledby="riskGuideTitle">
+      <div class="container">
+        <div class="row gx-lg-5 gy-5 align-items-start">
+          <div class="col-lg-5 tm-risk-copy">
+            <span class="tm-eyebrow">Planejamento de posição</span>
+            <h2 class="tm-title" id="riskGuideTitle">Risco bem pensado começa antes da entrada.</h2>
+            <p class="tm-lead">Antes de abrir uma posição, decida quanto está disposto a perder, em que ponto sua
+              hipótese deixa de fazer sentido e como essa operação se encaixa no seu plano.</p>
+            <p class="tm-risk-guide-note">Não existe um limite adequado para todo mundo. Considere sua situação, os
+              custos da operação e a possibilidade de movimentos inesperados.</p>
+          </div>
+          <div class="col-lg-7">
+            <ol class="tm-risk-steps">
+              <li><span class="tm-risk-step-number">01</span>
+                <div>
+                  <h3>Defina o que pode perder</h3>
+                  <p>Estabeleça um limite compatível com sua realidade antes de pensar no tamanho da posição.</p>
+                </div>
+              </li>
+              <li><span class="tm-risk-step-number">02</span>
+                <div>
+                  <h3>Saiba onde a ideia deixa de valer</h3>
+                  <p>Registre o ponto de saída que invalida sua hipótese; ele ajuda a dimensionar a exposição.</p>
+                </div>
+              </li>
+              <li><span class="tm-risk-step-number">03</span>
+                <div>
+                  <h3>Revise o conjunto</h3>
+                  <p>Considere custos, liquidez e outras posições abertas. Um limite escrito só ajuda se fizer sentido
+                    no contexto todo.</p>
+                </div>
+              </li>
+            </ol>
+            <aside class="tm-risk-example" aria-label="Exemplo educativo">
+              <span class="tm-risk-example-label">Exemplo</span>
+              <p>Se a perda máxima definida for R$ 100, uma distância maior entre a entrada e o stop exige uma posição
+                menor para manter esse mesmo limite. Custos e execução podem alterar o resultado real.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tm-section tm-band tm-assistant" id="assistente" aria-labelledby="assistantTitle">
+      <div class="container">
+        <div class="row gx-lg-5 gy-4 align-items-start">
+          <div class="col-lg-5">
+            <span class="tm-eyebrow">Assistente TradeMind</span>
+            <h2 class="tm-title" id="assistantTitle">Uma segunda leitura para o seu cenário.</h2>
+            <p class="tm-lead">Descreva sua hipótese e os dados que já tem. A IA ajuda a organizar premissas, cenários
+              alternativos e pontos de risco — sem buscar cotações.</p>
+            <p class="tm-assistant-note"><strong>Importante:</strong> análise educativa, sujeita a erros e baseada
+              somente nas informações enviadas. Não é recomendação de investimento, não prevê resultados e não executa
+              operações.</p>
+          </div>
+          <div class="col-lg-7">
+            <div class="card tm-assistant-card">
+              <div class="card-body p-4 p-lg-5">
+                <form id="tradeAssistantForm">
+                  <div class="row g-3">
+                    <div class="col-sm-6">
+                      <label class="form-label" for="assistantAsset">Ativo ou mercado <span>(opcional)</span></label>
+                      <input class="form-control" id="assistantAsset" name="asset" maxlength="80" autocomplete="off"
+                        placeholder="Ex.: PETR4, índice, cripto">
+                    </div>
+                    <div class="col-sm-6">
+                      <label class="form-label" for="assistantTimeframe">Período observado</label>
+                      <select class="form-select" id="assistantTimeframe" name="timeframe">
+                        <option>Não informado</option>
+                        <option>Intraday</option>
+                        <option>Diário</option>
+                        <option>Semanal</option>
+                        <option>Mensal</option>
+                        <option>Outro</option>
+                      </select>
+                    </div>
+                    <div class="col-sm-4">
+                      <label class="form-label" for="assistantEntry">Entrada considerada <span>(opcional)</span></label>
+                      <input class="form-control tm-mono" id="assistantEntry" name="entry" type="number" min="0"
+                        step="any" inputmode="decimal" placeholder="—">
+                    </div>
+                    <div class="col-sm-4">
+                      <label class="form-label" for="assistantStop">Stop considerado <span>(opcional)</span></label>
+                      <input class="form-control tm-mono" id="assistantStop" name="stop" type="number" min="0"
+                        step="any" inputmode="decimal" placeholder="—">
+                    </div>
+                    <div class="col-sm-4">
+                      <label class="form-label" for="assistantTarget">Alvo considerado <span>(opcional)</span></label>
+                      <input class="form-control tm-mono" id="assistantTarget" name="target" type="number" min="0"
+                        step="any" inputmode="decimal" placeholder="—">
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="assistantScenario">Hipótese e contexto</label>
+                      <textarea class="form-control" id="assistantScenario" name="scenario" rows="5" maxlength="2400"
+                        required
+                        placeholder="O que você observou? Quais condições apoiam sua hipótese e o que poderia invalidá-la?"></textarea>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="assistantQuestion">O que quer avaliar?
+                        <span>(opcional)</span></label>
+                      <input class="form-control" id="assistantQuestion" name="question" maxlength="300"
+                        placeholder="Ex.: que riscos ou cenários alternativos devo considerar?">
+                    </div>
+                  </div>
+                  <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+                    <button class="btn btn-primary" id="assistantSubmit" type="submit"><i class="bi bi-chat-dots"
+                        aria-hidden="true"></i> Analisar cenário</button>
+                    <button class="btn btn-outline-secondary" id="assistantClear" type="reset">Limpar</button>
+                    <span class="tm-assistant-credit small">As respostas usam créditos de IA do projeto.</span>
+                  </div>
+                </form>
+                <p class="tm-assistant-status small mt-3 mb-0" id="assistantStatus" role="status" aria-live="polite">
+                </p>
+                <section class="tm-assistant-answer d-none mt-4" id="assistantAnswer"
+                  aria-label="Resposta do assistente" aria-live="polite">
+                  <h3 class="h5">Leitura do cenário</h3>
+                  <div class="tm-assistant-answer-text" id="assistantAnswerText"></div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tm-section" id="perfis">
+      <div class="container">
+        <span class="tm-eyebrow">Perfis</span>
+        <h2 class="tm-title">Uma abordagem para cada perfil.</h2>
+        <p class="tm-lead">Compare estilos de operação e limites de risco. Os perfis abaixo são ilustrativos; os traders
+          reais aparecem no aplicativo.</p>
+        <div class="row row-cols-1 row-cols-md-3 g-4 mt-2">
+          <div class="col">
+            <div class="card tm-card tm-profile h-100">
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="tm-avatar">A</div>
+                  <div>
+                    <h3 class="h5 mb-1">Day trade</h3><span class="badge text-bg-secondary tm-mono">EXEMPLO</span>
+                  </div>
+                </div>
+                <ul class="list-group list-group-flush mt-3 small flex-grow-1">
+                  <li class="list-group-item d-flex justify-content-between px-0"><span
+                      class="text-secondary">Estilo</span><strong>Day trade</strong></li>
+                  <li class="list-group-item d-flex justify-content-between px-0"><span
+                      class="text-secondary">Ativos</span><strong>Mini índice, mini dólar</strong></li>
+                  <li class="list-group-item d-flex justify-content-between px-0"><span
+                      class="text-secondary">Horário</span><strong>9h às 12h</strong></li>
+                  <li class="list-group-item d-flex justify-content-between px-0"><span
+                      class="text-secondary">Risco</span><strong>1%</strong></li>
+                </ul>
+                <button type="button" class="btn btn-dark mt-3" data-bs-toggle="modal" data-bs-target="#modalPerfil"
+                  data-perfil="Day trade — perfil ilustrativo"
+                  data-estilo="Day trade em mini índice e mini dólar, das 9h às 12h, arriscando 1% por operação.">Explorar
+                  perfil <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card tm-card tm-profile h-100">
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="tm-avatar">B</div>
+                  <div>
+                    <h3 class="h5 mb-1">Swing trade</h3><span class="badge text-bg-secondary tm-mono">EXEMPLO</span>
+                  </div>
+                </div>
+                <ul class="list-group list-group-flush mt-3 small flex-grow-1">
+                  <li class="list-group-item d-flex justify-content-between px-0"><span
+                      class="text-secondary">Estilo</span><strong>Swing trade</strong></li>
+                  <li class="list-group-item d-flex justify-content-between px-0"><span
+                      class="text-secondary">Ativos</span><strong>Ações</strong></li>
+                  <li class="list-group-item d-flex justify-content-between px-0"><span
+                      class="text-secondary">Período</span><strong>Diário</strong></li>
+                  <li class="list-group-item d-flex justify-content-between px-0"><span
+                      class="text-secondary">Risco</span><strong>0,5%</strong></li>
+                </ul>
+                <button type="button" class="btn btn-dark mt-3" data-bs-toggle="modal" data-bs-target="#modalPerfil"
+                  data-perfil="Swing trade — perfil ilustrativo"
+                  data-estilo="Swing trade em ações, com análise diária e risco de 0,5% por operação.">Explorar perfil
+                  <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card tm-card tm-profile h-100">
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="tm-avatar">C</div>
+                  <div>
+                    <h3 class="h5 mb-1">Longo prazo</h3><span class="badge text-bg-secondary tm-mono">EXEMPLO</span>
+                  </div>
+                </div>
+                <ul class="list-group list-group-flush mt-3 small flex-grow-1">
+                  <li class="list-group-item d-flex justify-content-between px-0"><span
+                      class="text-secondary">Estilo</span><strong>Longo prazo</strong></li>
+                  <li class="list-group-item d-flex justify-content-between px-0"><span
+                      class="text-secondary">Ativos</span><strong>Ações e ETFs</strong></li>
+                  <li class="list-group-item d-flex justify-content-between px-0"><span
+                      class="text-secondary">Período</span><strong>Semanal</strong></li>
+                  <li class="list-group-item d-flex justify-content-between px-0"><span
+                      class="text-secondary">Risco</span><strong>0,25%</strong></li>
+                </ul>
+                <button type="button" class="btn btn-dark mt-3" data-bs-toggle="modal" data-bs-target="#modalPerfil"
+                  data-perfil="Longo prazo — perfil ilustrativo"
+                  data-estilo="Investimento de longo prazo em ações e ETFs, com análise semanal e risco de 0,25% por operação.">Explorar
+                  perfil <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tm-market-note" id="mercado" aria-labelledby="marketSceneTitle">
+      <div class="container">
+        <span class="tm-market-kicker">TRADEMIND / EDUCAÇÃO FINANCEIRA</span>
+        <h2 id="marketSceneTitle">Leia o mercado. <span>Respeite o seu plano.</span></h2>
+        <p>Conceitos para ler o mercado com atenção a contexto, risco e disciplina — sem dados ao vivo ou promessa de
+          resultado.</p>
+      </div>
+    </section>
+    <section class="tm-section tm-band" id="matematica">
+      <div class="container">
+        <nav class="navbar navbar-expand-xl tm-subnav mb-5" aria-label="Página de Matemática Discreta">
+          <div class="container-fluid">
+            <a class="navbar-brand" href="matematica-discreta.html" target="_blank" rel="noopener noreferrer"><i
+                class="bi bi-calculator" aria-hidden="true"></i> Matemática Discreta<span class="visually-hidden"> (abre
+                em nova aba)</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#subnavMat"
+              aria-controls="subnavMat" aria-expanded="false" aria-label="Mostrar os tópicos">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="subnavMat">
+              <ul class="navbar-nav me-auto mb-2 mb-md-0">
+                <li class="nav-item"><a class="nav-link" href="matematica-discreta.html#topicos" target="_blank"
+                    rel="noopener noreferrer">Tópicos<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="matematica-discreta.html#simulador" target="_blank"
+                    rel="noopener noreferrer">Simulador<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="matematica-discreta.html#logica" target="_blank"
+                    rel="noopener noreferrer">Lógica<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="matematica-discreta.html#conjuntos" target="_blank"
+                    rel="noopener noreferrer">Conjuntos<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="matematica-discreta.html#grafos" target="_blank"
+                    rel="noopener noreferrer">Grafos<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="matematica-discreta.html#exercicios" target="_blank"
+                    rel="noopener noreferrer">Exercícios<span class="visually-hidden"> (abre em nova aba)</span></a>
+                </li>
+              </ul>
+              <a class="btn btn-primary" href="matematica-discreta.html" target="_blank" rel="noopener noreferrer">Abrir
+                em nova aba <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </nav>
+        <div class="row gx-lg-5 gy-5 align-items-center">
+          <div class="col-lg-6">
+            <span class="tm-eyebrow">Matemática discreta</span>
+            <h2 class="tm-title">Entenda os números por trás de cada técnica</h2>
+            <p class="tm-lead">Lógica, contagem e probabilidade ajudam a compreender as regras de uma estratégia.
+              Explore explicações, simuladores e exercícios em nossa página de Matemática Discreta.</p>
+            <a class="btn btn-primary btn-lg mt-4" href="matematica-discreta.html" target="_blank"
+              rel="noopener noreferrer"><i class="bi bi-calculator" aria-hidden="true"></i> Explorar Matemática Discreta
+              <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span class="visually-hidden"> (abre em nova
+                aba)</span></a>
+          </div>
+          <div class="col-lg-6">
+            <div class="card tm-card tm-formula">
+              <div class="card-body p-4">
+                <span class="tm-eyebrow">Exemplo</span>
+                <div class="tm-eq my-3">E = 0,40 × 2 − 0,60 × 1 = <b>+0,20R</b></div>
+                <p class="text-secondary">Acertando 40% das vezes com alvo de 2× o risco, a expectativa é de 0,2 vez o
+                  valor arriscado por operação. É um modelo simples e não garante resultado.</p>
+                <div class="list-group list-group-flush">
+                  <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                    href="matematica-discreta.html#topicos" target="_blank" rel="noopener noreferrer">Lógica e
+                    tabela-verdade <i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">
+                      (abre em nova aba)</span></a>
+                  <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                    href="matematica-discreta.html#simulador" target="_blank" rel="noopener noreferrer">Simulador de
+                    expectativa <i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">
+                      (abre em nova aba)</span></a>
+                  <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                    href="matematica-discreta.html#exercicios" target="_blank" rel="noopener noreferrer">Exercícios com
+                    resposta <i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden"> (abre
+                      em nova aba)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tm-section" id="duvidas">
+      <div class="container">
+        <div class="row gx-lg-5 gy-5">
+          <div class="col-lg-4">
+            <span class="tm-eyebrow">Dúvidas</span>
+            <h2 class="tm-title">O que você precisa saber.</h2>
+          </div>
+          <div class="col-lg-8">
+            <div class="accordion accordion-flush" id="accFaq">
+              <div class="accordion-item bg-transparent">
+                <h3 class="accordion-header"><button class="accordion-button collapsed bg-transparent" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#f1" aria-expanded="false" aria-controls="f1">O TradeMind
+                    opera por mim?</button></h3>
+                <div id="f1" class="accordion-collapse collapse" data-bs-parent="#accFaq">
+                  <div class="accordion-body text-secondary">Não. O app mostra perfis, técnicas e dicas. Você decide se,
+                    quando e quanto operar.</div>
+                </div>
+              </div>
+              <div class="accordion-item bg-transparent">
+                <h3 class="accordion-header"><button class="accordion-button collapsed bg-transparent" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#f2" aria-expanded="false" aria-controls="f2">Preciso ser
+                    um trader experiente?</button></h3>
+                <div id="f2" class="accordion-collapse collapse" data-bs-parent="#accFaq">
+                  <div class="accordion-body text-secondary">Não. As técnicas trazem entrada, stop, alvo e risco
+                    escritos de forma simples. A seção de planejamento explica alguns pontos para considerar antes de
+                    operar.</div>
+                </div>
+              </div>
+              <div class="accordion-item bg-transparent">
+                <h3 class="accordion-header"><button class="accordion-button collapsed bg-transparent" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#f3" aria-expanded="false" aria-controls="f3">O app
+                    garante lucro?</button></h3>
+                <div id="f3" class="accordion-collapse collapse" data-bs-parent="#accFaq">
+                  <div class="accordion-body text-secondary">Não. Nenhuma técnica garante resultado, e operar envolve
+                    risco de perda do capital. Por isso o risco aparece em cada técnica.</div>
+                </div>
+              </div>
+              <div class="accordion-item bg-transparent">
+                <h3 class="accordion-header"><button class="accordion-button collapsed bg-transparent" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#f4" aria-expanded="false" aria-controls="f4">Posso copiar
+                    uma técnica e mudar os números?</button></h3>
+                <div id="f4" class="accordion-collapse collapse" data-bs-parent="#accFaq">
+                  <div class="accordion-body text-secondary">Sim. A ideia é levar a técnica para o seu plano e ajustar
+                    ao seu capital e ao risco que você aceita.</div>
+                </div>
+              </div>
+              <div class="accordion-item bg-transparent">
+                <h3 class="accordion-header"><button class="accordion-button collapsed bg-transparent" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#f5" aria-expanded="false" aria-controls="f5">Onde aprendo
+                    a matemática por trás disso?</button></h3>
+                <div id="f5" class="accordion-collapse collapse" data-bs-parent="#accFaq">
+                  <div class="accordion-body text-secondary">Na página de <a href="matematica-discreta.html"
+                      target="_blank" rel="noopener noreferrer">Matemática Discreta<span class="visually-hidden"> (abre
+                        em nova aba)</span></a>, com explicações curtas, simuladores e exercícios com resposta.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tm-section tm-cta" id="baixar">
+      <div class="container">
+        <h2>Seu próximo passo começa com um plano.</h2>
+        <p class="fs-5 mt-3 mb-0" style="max-width: 36rem; opacity: .92">Conheça o TradeMind e leve perfis, técnicas e
+          gestão de risco para a sua rotina.</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <button class="btn btn-light btn-lg" type="button" data-bs-toggle="modal" data-bs-target="#modalBaixar"><i
+              class="bi bi-apple" aria-hidden="true"></i> Baixar para iPhone</button>
+          <button class="btn btn-light btn-lg" type="button" data-bs-toggle="modal" data-bs-target="#modalBaixar"><i
+              class="bi bi-google-play" aria-hidden="true"></i> Baixar para Android</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="tm-footer py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="navbar-brand mb-3" href="#topo"><img src="images/logo.svg" width="24" height="24"
+              alt=""><span>Trade<b>Mind</b></span></a>
+          <p class="mb-0">Aviso de risco: operar no mercado financeiro envolve risco de perda parcial ou total do
+            capital. O conteúdo do TradeMind é educacional e não é recomendação de investimento. Resultados passados não
+            garantem resultados futuros. Os perfis desta página são exemplos ilustrativos.</p>
+          <p class="small mt-3 mb-0"><i class="bi bi-slash-circle" aria-hidden="true"></i> <strong>Sem operações
+              binárias:</strong> o TradeMind não oferece, não ensina e não incentiva opções binárias.</p>
+        </div>
+        <div class="col-6 col-lg-3 offset-lg-1">
+          <h2 class="h6 text-white">Site</h2>
+          <ul class="list-unstyled mb-0">
+            <li><a href="#recursos">O que faz</a></li>
+            <li><a href="#tecnicas">Técnicas</a></li>
+            <li><a href="#risco">Planejamento de risco</a></li>
+            <li><a href="#duvidas">Dúvidas</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2 class="h6 text-white">Aprender</h2>
+          <ul class="list-unstyled mb-0">
+            <li><a href="matematica-discreta.html" target="_blank" rel="noopener noreferrer">Matemática Discreta<span
+                  class="visually-hidden"> (abre em nova aba)</span></a></li>
+            <li><a href="matematica-discreta.html#simulador" target="_blank" rel="noopener noreferrer">Simulador<span
+                  class="visually-hidden"> (abre em nova aba)</span></a></li>
+            <li><a href="matematica-discreta.html#exercicios" target="_blank" rel="noopener noreferrer">Exercícios<span
+                  class="visually-hidden"> (abre em nova aba)</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="tm-footer-bottom"><span>TradeMind · Conhecimento, estratégia e gestão de risco.</span><span>Educação
+          financeira. A decisão de operar é sua.</span></div>
+    </div>
+  </footer>
+  <div class="modal fade" id="modalBaixar" tabindex="-1" aria-labelledby="modalBaixarLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h4" id="modalBaixarLabel">Baixar o TradeMind</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-secondary">Os links oficiais de download ainda não foram cadastrados. Explore a demonstração do
+            TradeMind enquanto o acesso às lojas é disponibilizado.</p>
+          <div class="d-grid gap-2">
+            <button class="btn btn-dark btn-lg" type="button" disabled><i class="bi bi-apple" aria-hidden="true"></i>
+              App Store · Em breve</button>
+            <button class="btn btn-primary btn-lg" type="button" disabled><i class="bi bi-google-play"
+                aria-hidden="true"></i> Google Play · Em breve</button>
+            <a class="btn btn-outline-primary" href="#recursos" data-bs-dismiss="modal">Explorar a demonstração <i
+                class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="modal-footer small text-secondary justify-content-start">Operar envolve risco de perda do capital.
+          Conteúdo educacional.</div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h4" id="modalPerfilLabel">Perfil</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p id="perfilTexto" class="mb-3"></p>
+          <div class="alert alert-secondary small mb-0">Este é um perfil de exemplo. No app, cada trader tem estilo,
+            técnicas e espaço para perguntas.</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Fechar</button>
+          <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalBaixar">Baixar o
+            app</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="planoLateral" aria-labelledby="planoLateralLabel">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="planoLateralLabel">Meu plano</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+    </div>
+    <div class="offcanvas-body">
+      <p class="text-secondary small">Técnicas que você copiou. Use como checklist antes de cada operação.</p>
+      <ul class="list-group" id="planList"></ul>
+      <div class="alert alert-info small mt-3 mb-0" id="planEmpty">Você ainda não copiou nenhuma técnica. Use o botão
+        <strong>Copiar para meu plano</strong>.</div>
+      <button type="button" class="btn btn-outline-danger btn-sm mt-3 d-none" id="planClear">Limpar plano</button>
+    </div>
+  </div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090">
+    <div id="toastPlano" class="toast align-items-center text-bg-success border-0" role="status" aria-live="polite"
+      aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastText">Técnica copiada para o seu plano.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+          aria-label="Fechar"></button>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/trade-assistant.js"></script>
+  <script src="js/scroll-reveal.js"></script>
+</body>
+</html>
