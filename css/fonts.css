@@ -1,0 +1,24 @@
+/* Tipografia comum legível; Matemática Discreta define sua serifada editorial localmente. */
+:root {
+  --site-font-display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --site-font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --site-font-numeric: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+html, body, body :not(.bi), body :not(.bi)::before, body :not(.bi)::after {
+  font-family: var(--site-font-body) !important;
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+body h1:not(.bi), body h2:not(.bi), body h3:not(.bi), body h4:not(.bi), body h5:not(.bi), body .tm-title:not(.bi) {
+  font-family: var(--site-font-display) !important;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  word-spacing: normal;
+  font-stretch: normal;
+}
+body .tm-mono:not(.bi), body .tm-qty:not(.bi), body output:not(.bi), body .form-control:not(.bi) {
+  font-family: var(--site-font-numeric) !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+  word-spacing: normal;
+}
